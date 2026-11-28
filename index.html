@@ -847,7 +847,7 @@ function escapeRegExp(string) {
 <p>29.Dezember: Thomas Becket, Bichof von Canterbury</p>
 <p>31.Dezember: Silvester, 1Papst</p>
 
-<p style="text-align:center;">V.1.0.10 | 18.11.2026</p>
+<p style="text-align:center;">V.1.0.11 | 28.11.2026</p>
 <footer>
 <h2>Datenschutz</h2>
 <p><strong>Datenschutzerklärung</strong></p>
@@ -920,48 +920,352 @@ Alle auf dieser Website verwendeten Bilder und Texte sind selbst erstellt oder l
     </div>
 </div>
 
-<!-- 3. Die feste Fußleiste mit Liquid Glass Effekt -->
-<div class="untere-leiste">
-    <span class="heiligen-symbol">🕊️</span>
-    <a href="javascript:void(0);" onclick="const m = document.getElementById('einstellungsMenue'); m.style.display = (m.style.display === 'none' ? 'block' : 'none'); if(m.style.display === 'block') m.scrollIntoView({behavior: 'smooth'});" class="einstellungen-btn">⚙️ Einstellungen</a>
-    <span class="heiligen-symbol">🕊️</span>
-</div>
 
-<!-- 4. CSS-Stile inklusive Liquid Glass Design -->
-<style>
+<svg width="0" height="0" style="position:absolute">
+    <filter id="liquidGlass">
+        <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.025"
+            numOctaves="2"
+            seed="8"
+            result="noise"
+        />
+    <feGaussianBlur
+        in="noise"
+        stdDeviation="3"
+        result="blurNoise"
+    />
+
+    <feDisplacementMap
+        in="SourceGraphic"
+        in2="blurNoise"
+        scale="16"
+        xChannelSelector="R"
+        yChannelSelector="G"
+    />
+</filter>
+  </svg>
+<div class="untere-leiste">
+<span class="heiligen-symbol">🕊️</span>
+
+<a href="javascript:void(0);"
+   onclick="
+   const m = document.getElementById('einstellungsMenue');
+   m.style.display = getComputedStyle(m).display === 'none' ? 'block' : 'none';
+   if(m.style.display === 'block') m.scrollIntoView({behavior:'smooth'});
+   "
+   class="einstellungen-btn">
+
+    <span class="gear-icon">⚙️</span>
+    Einstellungen
+
+</a>
+
+<span class="heiligen-symbol">🕊️</span>
+  </div>
+  <style>
+
+/* LIQUID GLASS */
+
 .untere-leiste {
+
     position: fixed;
-    bottom: 15px; /* Schwebend über dem Rand */
+    bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
-    width: 98%;
-    max-width: 1500px;
-    
-    /* Hellerer, intensiver Glas-Effekt */
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px); /* Für Safari/Apple */
-    
-    /* Edler, heller Glas-Rand und weiche Ecken */
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 50px;
-    
+
+    width: 100%;
+    max-width: 800px;
+
     display: flex;
     justify-content: space-around;
     align-items: center;
-    padding: 20px 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    padding: 30px 0;
+
+    border-radius: 400px;
+
+    background: rgba(255,255,255,0.001);
+
+    backdrop-filter:
+        blur(12px)
+        saturate(200%)
+        brightness(1.05);
+
+    -webkit-backdrop-filter:
+        blur(24px)
+        saturate(220%)
+        brightness(1.12);
+
+    border: 1px solid rgba(255,255,255,0.005);
+
+    box-shadow:
+        0 8px 35px rgba(0,0,0,0.15),
+        inset 0 1px 2px rgba(255,255,255,0.8),
+        inset 0 -1px 2px rgba(255,255,255,0.2),
+        inset 2px 0 4px rgba(255,255,255,0.3),
+        inset -2px 0 4px rgba(255,255,255,0.3);
+
+    overflow: hidden;
+
+    isolation: isolate;
+
     z-index: 1000;
+
 }
 
-.einstellungen-btn, .heiligen-symbol {
-    color: white;
-    font-size: 40px;
-    text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+
+/* LICHTREFLEXIONEN */
+
+.untere-leiste::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.32),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(255,255,255,0.65),
+            transparent 38%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255,255,255,0.55),
+            transparent 38%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(255,255,255,0.12),
+            transparent 60%
+        );
+
+    pointer-events: none;
+
+    z-index: -1;
+
 }
+
+
+/* GLÄNZENDE GLASKANTEN */
+
+.untere-leiste::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    border-radius: inherit;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow:
+        inset 0 0 12px rgba(255,255,255,0.15),
+        inset 0 2px 5px rgba(255,255,255,0.3),
+        inset 2px 0 5px rgba(255,255,255,0.2),
+        inset -2px 0 5px rgba(255,255,255,0.2);
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+
+/* TEXT */
+
+.einstellungen-btn,
+.heiligen-symbol {
+
+    position: relative;
+
+    color: white;
+
+    font-size: 35px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    text-shadow:
+        0 1px 3px rgba(0,0,0,0.65),
+        0 0 8px rgba(255,255,255,0.35);
+
+    z-index: 2;
+
+}
+
+
+/* EINSTELLUNGEN */
+
+.einstellungen-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 5px 12px;
+
+    transition: transform 0.25s ease;
+
+}
+
+
+/* ICON */
+
+.gear-icon {
+
+    font-size: 35px;
+
+    filter:
+        drop-shadow(0 0 5px rgba(255,255,255,0.7));
+
+}
+
+
+/* TAUBEN */
+
+.heiligen-symbol {
+
+    font-size: 35px;
+
+    filter:
+        drop-shadow(0 0 7px rgba(255,255,255,0.8));
+
+}
+
+
+/* HOVER */
+
+.untere-leiste:hover {
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.18),
+        inset 0 1px 3px rgba(255,255,255,0.9),
+        inset 0 0 15px rgba(255,255,255,0.15);
+
+}
+
+.einstellungen-btn:hover {
+
+    transform: scale(1.06);
+
+}
+
+
+/* SMARTPHONE */
+
+@media (max-width: 480px) {
+
+    .untere-leiste {
+
+        width: 94%;
+
+        bottom: 12px;
+
+        padding: 13px 0;
+
+        border-radius: 26px;
+
+    }
+
+    .einstellungen-btn {
+
+        font-size: 16px;
+
+    }
+
+}
+/* EXTREME CLEAR LIQUID GLASS */
+
+.untere-leiste {
+
+    background: rgba(255,255,255,0.008) !important;
+
+    backdrop-filter: blur(5px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(5px) saturate(200%) !important;
+
+    border: 1px solid rgba(255,255,255,0.22) !important;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.08),
+        inset 0 1px 1px rgba(255,255,255,0.65),
+        inset 0 -1px 1px rgba(255,255,255,0.12),
+        inset 1px 0 3px rgba(255,255,255,0.3),
+        inset -1px 0 3px rgba(255,255,255,0.3)
+        !important;
+}
+
+/* FAST UNSICHTBARE GLASOBERFLÄCHE */
+
+.untere-leiste::before {
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(255,255,255,0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255,255,255,0.20),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.08),
+            transparent 20%
+        ) !important;
+
+}
+
+/* FEINE SPIEGELNDE GLASKANTEN */
+
+.untere-leiste::after {
+
+    border: 0.5px solid rgba(255,255,255,0.18) !important;
+
+    box-shadow:
+        inset 0 1px 3px rgba(255,255,255,0.35),
+        inset 0 -1px 2px rgba(255,255,255,0.10)
+        !important;
+
+}
+  /* SCHATTEN HINTER TEXT UND SYMBOLEN ENTFERNEN */
+
+.einstellungen-btn,
+.heiligen-symbol {
+
+    text-shadow: none !important;
+    filter: none !important;
+
+}
+
+/* SCHATTEN HINTER DEM ZAHNRAD ENTFERNEN */
+
+.gear-icon {
+
+    filter: none !important;
+
+}  
 </style>
 
 
