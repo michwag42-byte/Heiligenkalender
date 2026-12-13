@@ -146,6 +146,7 @@ if (sizeSlider) {
         // Januar
         "01-01": "Hochfest der Gottes Mutter Maria",
         "01-02": "Basilius der Große und Gregor von Nazianz",
+        "01-03": "Adalhard, Abt in Corbie",
         "01-06": "Erscheinung des Herrn (Heilige drei Könige)",
         "01-07": "Valentin, Bischof von Rätien",
         "01-08": "Severin, Mönch in Norikum",
@@ -356,15 +357,20 @@ if (sizeSlider) {
         "12-09": "Juan Diego Cuauhtlatoatzin",
         "12-10": "Angelina, Äbtissin in Kruschedol",
         "12-11": "Damasus I., Papst",
+        "12-12": "Jungfrau Maria von Guadalupe",
         "12-13": "Lucia, Jungfrau, Märtyrerin in Syrakus",
         "12-14": "Johannes vom Kreuz, Ordenspriester",
+        "12-15": "Carlo Steeb, Priester und Ordensgründer",
         "12-16": "Adelheid von Burgund",
+        "12-17": "Lazarus",
         "12-18": "Wunibald",
+        "12-19": "Anastasius I.",
         "12-20": "·Dominikus von Silos ·Philogonius von Antiochien",
         "12-23": "Johannes von Krakau, Priester",
         "12-25": "Weihnachten (Hochfest)",
         "12-26": "Stephanus",
         "12-27": "Johannes, Apostel und Evangelist",
+        "12-28": "Hermann und Otto,Julius",
         "12-29": "Thomas Becket, Bischof von Canterbury",
         "12-31": "Silvester I., Papst"
     };
