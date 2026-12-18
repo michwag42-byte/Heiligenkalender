@@ -95,49 +95,397 @@ function renderApp() {
     });
 }
 
-// Einstellungen öffnen/schließen
-document.getElementById('settingsToggleBtn').addEventListener('click', () => {
-    const box = document.getElementById('settingsBox');
-    if (box) {
-        box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
+// ==========================================
+// EINSTELLUNGEN
+// ==========================================
+
+const settingsToggleBtn = document.getElementById('settingsToggleBtn');
+const settingsBox = document.getElementById('settingsBox');
+
+const textPicker = document.getElementById('textColorPicker');
+const h2Picker = document.getElementById('h2ColorPicker');
+const bgPicker = document.getElementById('bgColorPicker');
+
+const sizeSlider = document.getElementById('fontSizeSlider');
+const sizeValue = document.getElementById('fontSizeValue');
+
+const saveButton = document.getElementById('saveSettingsBtn');
+const resetButton = document.getElementById('resetSettingsBtn');
+
+
+// ==========================================
+// URSPRÜNGLICHE FARBEN ERMITTELN
+// ==========================================
+
+function getColor(element, property) {
+    if (!element) return '#000000';
+
+    const color = getComputedStyle(element)[property];
+
+    const numbers = color.match(/\d+/g);
+
+    if (!numbers || numbers.length < 3) return '#000000';
+
+    return '#' + numbers.slice(0, 3)
+        .map(number => Number(number).toString(16).padStart(2, '0'))
+        .join('');
+}
+
+const defaultSettings = {
+    textColor: '#1e293b',
+    h2Color: '#dc2626',
+    bgColor: '#E4E0D7',
+    fontSize: 100
+};
+
+
+// ==========================================
+// SCHRIFTGRÖSSEN ERFASSEN
+// ==========================================
+
+const originalFontSizes = new Map();
+
+function registerTextElements(root) {
+
+    if (!root) return;
+
+    const elements = [];
+
+    if (root.nodeType === 1) {
+        elements.push(root);
     }
+
+    if (root.querySelectorAll) {
+        elements.push(...root.querySelectorAll('*'));
+    }
+
+    elements.forEach(element => {
+
+        // Nur Elemente mit eigenem Text erfassen
+        const hasText = Array.from(element.childNodes).some(
+            node => node.nodeType === Node.TEXT_NODE &&
+                    node.textContent.trim() !== ''
+        );
+
+        if (!hasText) return;
+
+        if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(element.tagName)) {
+            return;
+        }
+
+        if (!originalFontSizes.has(element)) {
+
+            originalFontSizes.set(
+                element,
+                parseFloat(getComputedStyle(element).fontSize)
+            );
+
+        }
+
+    });
+
+}
+
+registerTextElements(document.body);
+
+
+// ==========================================
+// NEUE TEXTE AUTOMATISCH ERFASSEN
+// ==========================================
+
+const observer = new MutationObserver(mutations => {
+
+    mutations.forEach(mutation => {
+
+        if (mutation.type === 'childList') {
+
+            mutation.addedNodes.forEach(node => {
+
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    registerTextElements(node);
+                }
+
+                if (node.nodeType === Node.TEXT_NODE) {
+                    registerTextElements(node.parentElement);
+                }
+
+            });
+
+        }
+
+        if (mutation.type === 'characterData') {
+            registerTextElements(mutation.target.parentElement);
+        }
+
+    });
+
+    applyFontSize(currentSettings.fontSize);
+
+});
+
+observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
 });
 
 
+// ==========================================
+// AKTUELLE EINSTELLUNGEN
+// ==========================================
 
-// Textfarbe
-const textPicker = document.getElementById('textColorPicker');
+let currentSettings = { ...defaultSettings };
+
+
+// ==========================================
+// SCHRIFTGRÖSSE ANWENDEN
+// ==========================================
+
+function applyFontSize(size) {
+
+    const scale = Number(size) / 100;
+
+    originalFontSizes.forEach((originalSize, element) => {
+
+        element.style.fontSize = (originalSize * scale) + 'px';
+
+    });
+
+}
+
+
+// ==========================================
+// EINSTELLUNGEN ANWENDEN
+// ==========================================
+
+function applySettings(settings) {
+
+    currentSettings = { ...settings };
+
+    // Hintergrundfarbe
+    document.body.style.backgroundColor = settings.bgColor;
+
+    // Textfarbe
+    document.querySelectorAll('p').forEach(element => {
+        element.style.color = settings.textColor;
+    });
+
+   // ÜBERSCHRIFTENFARBE
+document.querySelectorAll(
+    'h2, .month-accordion summary, footer h1, footer h2, footer h3'
+).forEach(element => {
+    element.style.color = settings.h2Color;
+}); 
+
+    // Schriftgröße
+    applyFontSize(settings.fontSize);
+
+    // Farbwähler aktualisieren
+    if (textPicker) textPicker.value = settings.textColor;
+    if (h2Picker) h2Picker.value = settings.h2Color;
+    if (bgPicker) bgPicker.value = settings.bgColor;
+
+    // Slider aktualisieren
+    if (sizeSlider) sizeSlider.value = settings.fontSize;
+
+    if (sizeValue) {
+        sizeValue.innerText = settings.fontSize + '%';
+    }
+
+}
+
+
+// ==========================================
+// EINSTELLUNGEN ÖFFNEN / SCHLIESSEN
+// ==========================================
+
+if (settingsToggleBtn && settingsBox) {
+
+    settingsToggleBtn.addEventListener('click', () => {
+
+        settingsBox.style.display =
+            settingsBox.style.display === 'block'
+                ? 'none'
+                : 'block';
+
+    });
+
+}
+
+
+// ==========================================
+// TEXTFARBE
+// ==========================================
+
 if (textPicker) {
-    textPicker.addEventListener('input', (e) => {
-        document.querySelectorAll('p').forEach(el => el.style.color = e.target.value);
+
+    textPicker.addEventListener('input', event => {
+
+        document.querySelectorAll('p').forEach(element => {
+            element.style.color = event.target.value;
+        });
+
+        currentSettings.textColor = event.target.value;
+
     });
+
 }
 
-// H2-Überschriften Farbe
-const h2Picker = document.getElementById('h2ColorPicker');
+
+// ==========================================
+// ÜBERSCHRIFTENFARBE
+// ==========================================
+
 if (h2Picker) {
-    h2Picker.addEventListener('input', (e) => {
-        document.querySelectorAll('h2').forEach(el => el.style.color = e.target.value);
-    });
-}
 
-// Hintergrundfarbe
-const bgPicker = document.getElementById('bgColorPicker');
+    h2Picker.addEventListener('input', event => {
+
+        document.querySelectorAll(
+            'h2, .month-accordion summary, footer h1, footer h2, footer h3'
+        ).forEach(element => {
+            element.style.color = event.target.value;
+        });
+
+        currentSettings.h2Color = event.target.value;
+
+    });
+
+}
+// ==========================================
+// HINTERGRUNDFARBE
+// ==========================================
+
 if (bgPicker) {
-    bgPicker.addEventListener('input', (e) => {
-        document.body.style.backgroundColor = e.target.value;
+
+    bgPicker.addEventListener('input', event => {
+
+        document.body.style.backgroundColor = event.target.value;
+
+        currentSettings.bgColor = event.target.value;
+
     });
+
 }
 
-// Schriftgröße
-const sizeSlider = document.getElementById('fontSizeSlider');
+
+// ==========================================
+// SCHRIFTGRÖSSE
+// ==========================================
+
 if (sizeSlider) {
-    sizeSlider.addEventListener('input', (e) => {
-        document.body.style.fontSize = e.target.value + '%';
-        const valSpan = document.getElementById('fontSizeValue');
-        if (valSpan) valSpan.innerText = e.target.value + '%';
+
+    sizeSlider.addEventListener('input', event => {
+
+        const size = Number(event.target.value);
+
+        currentSettings.fontSize = size;
+
+        applyFontSize(size);
+
+        if (sizeValue) {
+            sizeValue.innerText = size + '%';
+        }
+
     });
+
 }
+
+
+// ==========================================
+// SPEICHERN
+// ==========================================
+
+if (saveButton) {
+
+    saveButton.addEventListener('click', () => {
+
+        currentSettings = {
+            textColor: textPicker.value,
+            h2Color: h2Picker.value,
+            bgColor: bgPicker.value,
+            fontSize: Number(sizeSlider.value)
+        };
+
+        localStorage.setItem(
+            'websiteSettings',
+            JSON.stringify(currentSettings)
+        );
+
+        saveButton.innerText = '✓ Gespeichert!';
+
+        setTimeout(() => {
+            saveButton.innerText = 'Einstellungen speichern';
+        }, 2000);
+
+    });
+
+}
+
+
+// ==========================================
+// ZURÜCKSETZEN
+// ==========================================
+
+if (resetButton) {
+
+    resetButton.addEventListener('click', () => {
+
+        applySettings(defaultSettings);
+
+        localStorage.removeItem('websiteSettings');
+
+        resetButton.innerText = '✓ Zurückgesetzt!';
+
+        setTimeout(() => {
+            resetButton.innerText = '↺ Einstellungen zurücksetzen';
+        }, 2000);
+
+    });
+
+}
+
+
+// ==========================================
+// GESPEICHERTE EINSTELLUNGEN LADEN
+// ==========================================
+
+function loadSettings() {
+
+    const saved = localStorage.getItem('websiteSettings');
+
+    if (saved) {
+
+        try {
+
+            const settings = {
+                ...defaultSettings,
+                ...JSON.parse(saved)
+            };
+
+            applySettings(settings);
+
+        } catch (error) {
+
+            console.error('Fehler beim Laden der Einstellungen:', error);
+
+            applySettings(defaultSettings);
+
+        }
+
+    } else {
+
+        applySettings(defaultSettings);
+
+    }
+
+}
+
+
+// ==========================================
+// START
+// ==========================================
+
+loadSettings();
 
     let currentDate = new Date();
 

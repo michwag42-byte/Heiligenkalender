@@ -158,3 +158,47 @@ footer a {
     text-decoration: none;
     font-weight: 500;
 }
+.save-settings-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+
+    background: var(--accent-color);
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.save-settings-btn:hover {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+.reset-settings-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+
+    background: #64748b;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reset-settings-btn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}

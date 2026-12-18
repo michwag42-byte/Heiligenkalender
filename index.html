@@ -237,35 +237,101 @@
 </div>
 
 <style>
-    .saint-display-container {
-     
-        display: inline-flex;
-        align-items: center;
-        gap: 15px;
-        background: rgba(208, 202, 193);
-        padding: 30px 40px;
-        border-radius: 30px;
-        backdrop-filter:blur (5px);
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        color: inherit; /* Passt sich an deine bestehende Textfarbe an */
+    /* TAGESHEILIGEN-CONTAINER */
+.saint-display-container {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+
+    background: rgba(208, 202, 193);
+    border-radius: 35px;
+    overflow: hidden;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: inherit;
+}
+
+/* PFEIL-BUTTONS */
+.saint-btn {
+    background: white;
+    border: 2px solid currentColor;
+    opacity: 0.8;
+
+    color: inherit;
+    width: 110px;
+    min-height: 180px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 2.5rem;
+
+    transition: all 0.2s ease;
+}
+
+/* LINKER BUTTON */
+.saint-btn:first-child {
+    border-radius: 35px 0 0 35px;
+    border-right: 2px solid currentColor;
+}
+
+/* RECHTER BUTTON */
+.saint-btn:last-child {
+    border-radius: 0 35px 35px 0;
+    border-left: 2px solid currentColor;
+}
+
+/* HOVER */
+.saint-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* TEXTBEREICH */
+.saint-info {
+    flex: 1;
+    text-align: center;
+    font-size: 2rem;
+    padding: 25px 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* DATUM */
+.saint-date {
+    font-size: 2rem;
+    opacity: 0.85;
+    display: block;
+}
+
+/* HEILIGENNAME */
+.saint-name {
+    font-weight: 600;
+}
+
+/* HANDY-OPTIMIERUNG */
+@media (max-width: 600px) {
+    .saint-btn {
+        width: 65px;
+        min-height: 150px;
+        font-size: 2rem;
     }
 
-    .saint-btn {
-        background: white;
-        border: 2px solid currentColor;
-        opacity: 0.8;
-        color: inherit;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        transition: all 0.2s ease;
-        
+    .saint-info {
+        font-size: 1.4rem;
+        padding: 15px 5px;
     }
+
+    .saint-date {
+        font-size: 1.5rem;
+    }
+}
 
     .saint-btn:hover {
         opacity: 1;
@@ -1026,7 +1092,7 @@ function escapeRegExp(string) {
 <p>29.Dezember: Thomas Becket, Bichof von Canterbury</p>
 <p>31.Dezember: Silvester, 1Papst</p>
 
-<p style="text-align:center;">V.1.0.22.0 | 13.12.2026</p>
+<p style="text-align:center;">V.1.0.30.0 | 18.12.2026</p>
 <footer>
 <h2>Datenschutz</h2>
 <p><strong>Datenschutzerklärung</strong></p>
@@ -1097,6 +1163,13 @@ Alle auf dieser Website verwendeten Bilder und Texte sind selbst erstellt oder l
         <label>Schriftgröße: <span id="fontSizeValue">100%</span></label><br>
         <input type="range" id="fontSizeSlider" min="80" max="400" value="200" style="width: 100%;">
     </div>
+    <button id="saveSettingsBtn" class="save-settings-btn">
+    Einstellungen speichern
+</button>
+  <button id="resetSettingsBtn" class="reset-settings-btn">
+    ↺ Einstellungen zurücksetzen
+    
+</button>
 </div>
 
 
